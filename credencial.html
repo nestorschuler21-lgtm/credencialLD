@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Credencial Digital</title>
+<style>
+body {
+  background-color: #222;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.card {
+  width: 500px;
+  height: 330px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 1s;
+  transform-style: preserve-3d;
+}
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.front img, .back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.back {
+  transform: rotateY(180deg);
+}
+.flipped {
+  transform: rotateY(180deg);
+}
+</style>
+</head>
+<body>
+<div class="card" onclick="flipCard()">
+  <div class="inner" id="cardInner">
+    <div class="front"><img src="anverso.jpg" alt="Anverso"></div>
+    <div class="back"><img src="reverso.jpg" alt="Reverso"></div>
+  </div>
+</div>
+
+<script>
+function flipCard() {
+  document.getElementById('cardInner').classList.toggle('flipped');
+}
+</script>
+</body>
+</html>
